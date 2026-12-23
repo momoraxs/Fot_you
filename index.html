@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Untuk Kamu yang Spesial 💙</title>
+  <!-- Favicon SVG inline (menghilangkan 404 /favicon.ico) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23182848'/%3E%3Cpath d='M32 50s-18-11.2-18-24.2C14 19.6 19 15 24.5 15c3.5 0 6.2 1.7 7.5 4.1C33.3 16.7 36 15 39.5 15 45 15 50 19.6 50 25.8 50 38.8 32 50 32 50z' fill='%2360a5fa'/%3E%3C/svg%3E">
   <!-- Google Fonts: Dancing Script & Poppins -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -215,6 +217,18 @@
       transform: translateY(0) scale(0.98);
     }
 
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+    }
+
     /* Main Content */
     #main-content {
       position: relative;
@@ -354,6 +368,8 @@
     }
 
     .letter-actions {
+      position: relative;
+      min-height: 54px;
       display: flex;
       gap: 14px;
       justify-content: center;
@@ -391,11 +407,16 @@
       font-weight: 500;
       font-family: 'Poppins', sans-serif;
       cursor: pointer;
-      transition: background 0.2s, transform 0.2s;
+      transition: background 0.2s, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .btn-no:hover {
       background: #cbd5e1;
+    }
+
+    .btn-no.dodge-mode {
+      position: relative;
+      z-index: 2;
     }
 
     .shake {
@@ -455,6 +476,7 @@
       cursor: pointer;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
       text-align: center;
+      perspective: 1000px;
     }
 
     .polaroid:nth-child(odd) {
@@ -493,6 +515,144 @@
       font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: 2px;
+    }
+
+    /* Polaroid Flip Back */
+    .polaroid.is-flipped img,
+    .polaroid.is-flipped .caption,
+    .polaroid.is-flipped .date {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .deane-flip-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #f8fafc, #e2e8f0);
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+    }
+
+    .polaroid.is-flipped .deane-flip-back {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Extras Panel */
+    .deane-panel {
+      margin: 24px auto 0;
+      max-width: 780px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 18px;
+      padding: 18px 20px;
+      color: #0f172a;
+      box-shadow: var(--shadow);
+    }
+
+    .deane-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .deane-eq span {
+      width: 3px;
+      height: 5px;
+      border-radius: 999px;
+      background: #38bdf8;
+      transition: height 0.2s ease;
+    }
+
+    .deane-eq.is-playing span {
+      animation: deaneEq 0.9s ease-in-out infinite;
+    }
+
+    .deane-eq.is-playing span:nth-child(2) { animation-delay: 0.15s; }
+    .deane-eq.is-playing span:nth-child(3) { animation-delay: 0.3s; }
+    .deane-eq.is-playing span:nth-child(4) { animation-delay: 0.45s; }
+
+    @keyframes deaneEq {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+
+    .deane-vault-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .deane-vault-btn {
+      text-align: left;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      color: #0f172a;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .deane-vault-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .deane-vault-msg {
+      font-size: 0.85rem;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .deane-lyric-box {
+      font-style: italic;
+      font-size: 0.95rem;
+      color: #1e293b;
+      min-height: 24px;
+      text-align: center;
+    }
+
+    .deane-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+
+    .deane-chip-btn {
+      border: 1px solid rgba(15, 23, 42, 0.15);
+      background: #fff;
+      color: #0f172a;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+    }
+
+    body.deane-capture-mode .deane-hide-on-capture,
+    body.deane-capture-mode .deane-vault-grid,
+    body.deane-capture-mode #spotify-player {
+      display: none !important;
     }
 
     /* Lightbox Modal */
@@ -561,6 +721,171 @@
 
     .lightbox-close:hover {
       transform: scale(1.1) rotate(90deg);
+    }
+
+    /* Modal Form Perjanjian */
+    #agreement-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 3000;
+    }
+
+    #agreement-modal.open {
+      display: flex;
+    }
+
+    .agreement-sheet {
+      background: #ffffff;
+      color: var(--text-main);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: 0 28px 65px rgba(15, 23, 42, 0.38);
+      border-top: 7px solid var(--blue-primary);
+      position: relative;
+      animation: cardPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .agreement-close {
+      position: sticky;
+      float: right;
+      top: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .agreement-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-primary);
+      background: #e0f2fe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .agreement-sheet h3 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      color: var(--blue-deep);
+      margin-bottom: 4px;
+    }
+
+    .agreement-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .agreement-clauses {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .agreement-clauses ol {
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .agreement-field {
+      margin-bottom: 14px;
+    }
+
+    .agreement-field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--blue-deep);
+    }
+
+    .agreement-field input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #bfdbfe;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .sig-box {
+      border: 1.5px dashed #60a5fa;
+      border-radius: 12px;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+
+    #sig-canvas {
+      display: block;
+      width: 100%;
+      height: 130px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .sig-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: #eff6ff;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .sig-clear {
+      border: none;
+      background: transparent;
+      color: #b91c1c;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .agreement-check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.84rem;
+      color: #334155;
+      margin: 14px 0 18px;
+    }
+
+    .agreement-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .agreement-status {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: #0369a1;
+      font-weight: 500;
+      min-height: 20px;
     }
 
     /* Message Box / Sticky Notes */
@@ -668,7 +993,7 @@
       gap: 8px;
     }
 
-    /* Spotify-style Floating Music Player (hidden until gift is unlocked) */
+    /* Spotify-style Floating Music Player */
     #spotify-player {
       position: fixed;
       right: 20px;
@@ -1007,6 +1332,56 @@
     </div>
   </div>
 
+  <!-- Form Pernyataan / Perjanjian -->
+  <div id="agreement-modal" role="dialog" aria-modal="true" aria-labelledby="agreement-title">
+    <div class="agreement-sheet">
+      <button type="button" class="agreement-close" id="agreement-close" aria-label="Tutup">&times;</button>
+      <span class="agreement-badge">Dokumen Resmi Versi Kita</span>
+      <h3 id="agreement-title">Surat Pernyataan &amp; Perjanjian</h3>
+      <div class="agreement-meta" id="agreement-meta">No: — • Tanggal: —</div>
+
+      <form id="agreement-form">
+        <div class="agreement-clauses">
+          <ol>
+            <li><strong>Pihak Pertama:</strong> Raka (yang nulis halaman ini) &amp; <strong>Pihak Kedua:</strong> Deane.</li>
+            <li>Dengan ini menyatakan resmi saling jadian dan sepakat untuk saling jaga komunikasi.</li>
+            <li>Kalau lagi ngambek atau capek, wajib bilang jujur (nggak boleh ngilang tanpa kabar terlalu lama).</li>
+            <li>Wajib ada agenda foto bareng &amp; sepedahan/jalan lagi tanpa drama ban kempes.</li>
+          </ol>
+        </div>
+
+        <div class="agreement-field">
+          <label for="agree-vibe">Janji tambahan dari kamu (opsional)</label>
+          <input type="text" id="agree-vibe" maxlength="160" placeholder="Contoh: traktir es kopi kalau menang futsal..." />
+        </div>
+
+        <div class="agreement-field">
+          <label>Tanda Tangan Digital Pihak Kedua</label>
+          <div class="sig-box">
+            <canvas id="sig-canvas" width="500" height="130"></canvas>
+            <div class="sig-actions">
+              <span>Tanda tangan di atas pakai jari atau mouse</span>
+              <button type="button" class="sig-clear" id="sig-clear">Hapus</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="agreement-check">
+          <input type="checkbox" id="agree-checkbox" required />
+          <span>Aku, <strong>Deane</strong>, menyetujui pernyataan di atas dengan sadar dan penuh senyum.</span>
+        </label>
+
+        <div class="agreement-btns">
+          <button type="submit" class="btn-primary" id="agree-submit">Sahkan &amp; Kirim WA 💙</button>
+          <button type="button" class="btn-secondary" id="agree-download">Unduh PNG</button>
+          <button type="button" class="btn-secondary" id="agree-copy">Salin Teks</button>
+        </div>
+
+        <div class="agreement-status" id="agreement-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
   <script>
     const ALLOWED_NAME = "Deane";
     const STORAGE_KEYS = {
@@ -1014,7 +1389,6 @@
       notes: "gift_notes_blue"
     };
 
-    // Isi URL file MP3/OGG hasil export lagu bila sudah di-host
     const AUDIO_CONFIG = {
       title: "Shape of My Heart (Acoustic)",
       artist: "Untuk Deane • Ballad Edit",
@@ -1089,7 +1463,6 @@
     );
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-    // Verifikasi Nama Khusus "Deane"
     let userName = ALLOWED_NAME;
 
     const nameForm = document.getElementById("name-form");
@@ -1100,7 +1473,6 @@
     const letterName = document.getElementById("letter-name");
     const changeNameBtn = document.getElementById("change-name-btn");
 
-    // Spotify Player State
     const spotifyPlayer = document.getElementById("spotify-player");
     const spAudio = document.getElementById("sp-audio");
     const spPlay = document.getElementById("sp-play");
@@ -1209,34 +1581,34 @@
     }
 
     async function playTrack() {
-  const rawSrc = (AUDIO_CONFIG?.src || "").trim();
-  if (!rawSrc) {
-    spModeNote.textContent = "Mode: Fallback piano lembut (src kosong)";
-    startSynthFallback();
-    return;
-  }
+      const rawSrc = (AUDIO_CONFIG?.src || "").trim();
+      if (!rawSrc) {
+        spModeNote.textContent = "Mode: Fallback piano lembut (src kosong)";
+        startSynthFallback();
+        return;
+      }
 
-  const targetUrl = new URL(rawSrc, window.location.href).href;
-  if (spAudio.src !== targetUrl) {
-    spAudio.src = targetUrl;
-    spAudio.load();
-  }
+      const targetUrl = new URL(rawSrc, window.location.href).href;
+      if (spAudio.src !== targetUrl) {
+        spAudio.src = targetUrl;
+        spAudio.load();
+      }
 
-  spAudio.volume = Number(spVol.value);
+      spAudio.volume = Number(spVol.value);
 
-  try {
-    stopSynthFallback();
-    await spAudio.play();
-    spModeNote.textContent = "Mode: Audio MP3 aktif";
-    syncPlayerUI(true);
-    return;
-  } catch (err) {
-    console.error("MP3 play error:", err, "mediaError:", spAudio.error);
-    spModeNote.textContent = "Mode: Fallback piano lembut (MP3 gagal dimuat)";
-    startSynthFallback();
-    syncPlayerUI(false);
-  }
-}
+      try {
+        stopSynthFallback();
+        await spAudio.play();
+        spModeNote.textContent = "Mode: Audio MP3 aktif";
+        syncPlayerUI(true);
+        return;
+      } catch (err) {
+        console.error("MP3 play error:", err, "mediaError:", spAudio.error);
+        spModeNote.textContent = "Mode: Fallback piano lembut (MP3 gagal dimuat)";
+        startSynthFallback();
+        syncPlayerUI(false);
+      }
+    }
 
     function pauseTrack() {
       stopSynthFallback();
@@ -1380,9 +1752,9 @@
     });
 
     const noMessages = [
-      "Ini paksaan, kamu harus mau 😤",
-      "Eits, tombolnya nggak mempan 💙",
-      "Coba pikirin lagi, masa nolak?"
+      "Nggak apa-apa, makasih sudah jujur 💙",
+      "Kamu boleh pikir-pikir dulu, santai aja.",
+      "Apa pun jawabanmu, aku tetap menghargai kamu."
     ];
     let noCount = 0;
 
@@ -1427,14 +1799,21 @@
       if (lastFocusedCard) lastFocusedCard.focus();
     }
 
+    const polaroidBacks = [
+      { date: "Momen #1", note: "Simpan senyum ini pas hari lagi berat." },
+      { date: "Momen #2", note: "Salah satu frame favorit yang nggak pernah basi." },
+      { date: "Momen #3", note: "Catatan kecil: kamu sudah sejauh ini." },
+      { date: "Momen #4", note: "Sampai ketemu di cerita berikutnya." }
+    ];
+
     function renderGallery() {
       galleryGrid.innerHTML = "";
-      galleryData.forEach((item) => {
+      galleryData.forEach((item, idx) => {
         const card = document.createElement("div");
         card.className = "polaroid";
         card.tabIndex = 0;
         card.setAttribute("role", "button");
-        card.setAttribute("aria-label", `Lihat foto: ${item.caption}`);
+        card.setAttribute("aria-label", `Balik atau lihat foto: ${item.caption}`);
 
         const img = document.createElement("img");
         img.src = item.img;
@@ -1450,12 +1829,24 @@
         date.className = "date";
         date.textContent = item.date;
 
-        card.append(img, caption, date);
-        card.addEventListener("click", () => openLightbox({ ...item, img: img.src }, card));
+        const meta = polaroidBacks[idx % polaroidBacks.length];
+        const back = document.createElement("div");
+        back.className = "deane-flip-back";
+        back.innerHTML = `<strong>${meta.date}</strong><span>${meta.note}</span><small style="opacity:.65">Klik lagi untuk balik</small>`;
+
+        card.append(img, caption, date, back);
+        card.addEventListener("click", () => {
+          if (!card.classList.contains("is-flipped")) {
+            card.classList.add("is-flipped");
+          } else {
+            card.classList.remove("is-flipped");
+            openLightbox({ ...item, img: img.src }, card);
+          }
+        });
         card.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            openLightbox({ ...item, img: img.src }, card);
+            card.classList.toggle("is-flipped");
           }
         });
 
@@ -1630,43 +2021,60 @@
     renderNotes();
   </script>
 
-  <!-- PERBAIKAN: blok patch tepat di atas </body> -->
+  <!-- PERBAIKAN, FITUR TAMBAHAN & FORM PERJANJIAN -->
   <script>
   (() => {
-    // Format internasional WhatsApp (tanpa + atau spasi)
     const NOMOR_WA = "6285722654153";
+    const STATE_KEY = `${STORAGE_KEYS.name}_extras_v1`;
 
-   // 1. Pause lalu play tidak mengulang lagu; nada pertama piano tidak terlewat
-playTrack = async function () {
-  const src = (AUDIO_CONFIG?.src || "").trim();
-  if (!src) {
-    spModeNote.textContent = "Mode: Fallback piano lembut (src kosong)";
-    syncPlayerUI(true);
-    startSynthFallback();
-    return;
-  }
+    // 1. Pause lalu play tidak mengulang lagu + fade-in halus
+    let fadeTimer = null;
+    function fadeAudio(audio, targetVol, durationMs = 650) {
+      if (!audio) return;
+      clearInterval(fadeTimer);
+      const startVol = Number.isFinite(audio.volume) ? audio.volume : 0;
+      const steps = 12;
+      const stepTime = durationMs / steps;
+      let i = 0;
+      fadeTimer = setInterval(() => {
+        i += 1;
+        audio.volume = Math.max(0, Math.min(1, startVol + (targetVol - startVol) * (i / steps)));
+        if (i >= steps) clearInterval(fadeTimer);
+      }, stepTime);
+    }
 
-  const targetUrl = new URL(src, window.location.href).href;
-  if (spAudio.src !== targetUrl) {
-    spAudio.src = targetUrl;
-    spAudio.load();
-  }
+    playTrack = async function () {
+      const src = (AUDIO_CONFIG?.src || "").trim();
+      if (!src) {
+        spModeNote.textContent = "Mode: Fallback piano lembut (src kosong)";
+        syncPlayerUI(true);
+        startSynthFallback();
+        return;
+      }
 
-  spAudio.volume = Number(spVol.value);
+      const targetUrl = new URL(src, window.location.href).href;
+      if (spAudio.src !== targetUrl) {
+        spAudio.src = targetUrl;
+        spAudio.load();
+      }
 
-  try {
-    stopSynthFallback();
-    await spAudio.play();
-    spModeNote.textContent = "Mode: Audio MP3 aktif";
-    syncPlayerUI(true);
-    return;
-  } catch (err) {
-    console.error("MP3 play error:", err, "mediaError:", spAudio.error);
-    spModeNote.textContent = "MP3 gagal dimuat, memakai piano bawaan";
-    syncPlayerUI(true);
-    startSynthFallback();
-  }
-};
+      const targetVol = Number(spVol.value) || 0.6;
+      spAudio.volume = Math.min(targetVol, 0.08);
+
+      try {
+        stopSynthFallback();
+        await spAudio.play();
+        fadeAudio(spAudio, targetVol, 650);
+        spModeNote.textContent = "Mode: Audio MP3 aktif";
+        syncPlayerUI(true);
+        return;
+      } catch (err) {
+        console.error("MP3 play error:", err, "mediaError:", spAudio.error);
+        spModeNote.textContent = "MP3 gagal dimuat, memakai piano bawaan";
+        syncPlayerUI(true);
+        startSynthFallback();
+      }
+    };
 
     // 2. "Ganti nama" menghentikan musik dan menyembunyikan player
     const bukaAsli = openWelcomeScreen;
@@ -1685,7 +2093,7 @@ playTrack = async function () {
       "Kamu boleh pikir-pikir dulu, santai aja.",
       "Apa pun jawabanmu, aku tetap menghargai kamu.");
 
-    // 5. Deane bisa mengirim jawaban dan pesannya ke kamu lewat WhatsApp
+    // 5. WhatsApp share
     function tombolWA(wadah, teks) {
       if (!NOMOR_WA) return;
       wadah.querySelector(".kirim-wa")?.remove();
@@ -1699,7 +2107,34 @@ playTrack = async function () {
       wadah.append(document.createElement("br"), a);
     }
 
-    btnYes.addEventListener("click", () => tombolWA(letterResponse, "Aku mau 💙"));
+    // Tombol "Enggak" kabur/berpindah tempat saat didekati atau diklik
+    let dodgeCount = 0;
+    const maxDodge = 5;
+
+    function dodgeNoButton(e) {
+      if (dodgeCount >= maxDodge) return;
+      if (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+      dodgeCount += 1;
+
+      const x = (Math.random() > 0.5 ? 1 : -1) * (65 + Math.random() * 75);
+      const y = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 34);
+      btnNo.classList.add("dodge-mode");
+      btnNo.style.transform = `translate(${x}px, ${y}px)`;
+
+      letterResponse.className = "no";
+      letterResponse.textContent = dodgeCount < maxDodge
+        ? "Eits, meleset! Coba klik yang biru aja 💙"
+        : "Yaudah deh, tombolnya nyerah. Tapi yakin nih?";
+    }
+
+    btnNo.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") dodgeNoButton(e);
+    });
+    btnNo.addEventListener("click", dodgeNoButton, { capture: true });
+
     btnNo.addEventListener("click", () =>
       tombolWA(letterResponse, "Aku sudah baca suratmu, jawabanku: belum bisa."));
 
@@ -1707,6 +2142,296 @@ playTrack = async function () {
       const teks = messageInput.value.trim();
       if (teks) tombolWA(document.querySelector(".message-card"), teks);
     }, { capture: true });
+
+    // 6. Equalizer mini di player
+    const spTitle = document.getElementById("sp-title");
+    if (spTitle && !spTitle.querySelector(".deane-eq")) {
+      const eq = document.createElement("span");
+      eq.className = "deane-eq";
+      eq.innerHTML = "<span></span><span></span><span></span><span></span>";
+      spTitle.appendChild(eq);
+      setInterval(() => {
+        eq.classList.toggle("is-playing", Boolean(isPlaying));
+      }, 350);
+    }
+
+    // 7. Panel Lirik + Memory Vault ("Buka Saat...") + Mode Screenshot
+    const saved = (() => {
+      try { return JSON.parse(safeStorageGet(STATE_KEY) || "{}"); }
+      catch { return {}; }
+    })();
+    const saveState = (patch) => {
+      Object.assign(saved, patch);
+      safeStorageSet(STATE_KEY, JSON.stringify(saved));
+    };
+
+    const lyrics = [
+      { t: 0, text: "He can see the reasons why..." },
+      { t: 28, text: "And that's the shape of my heart." },
+      { t: 65, text: "Beberapa cerita tidak butuh ramai untuk diingat." },
+      { t: 110, text: "Pelan-pelan, selalu ada ruang untuk pulang." },
+      { t: 165, text: "Untuk Deane — di setiap jeda yang tenang." }
+    ];
+
+    const vaultItems = [
+      { id: "tired", label: "Buka pas lagi capek", body: "Nggak harus produktif terus hari ini. Istirahat sebentar juga bagian dari jalan." },
+      { id: "miss", label: "Buka pas kangen", body: "Kalau lagi keingat sesuatu, putar lagi bagian awal lagunya dan tarik napas pelan." },
+      { id: "smile", label: "Buka pas butuh senyum", body: "Klik salah satu foto Polaroid di atas—ada catatan kecil di baliknya." }
+    ];
+
+    const gallerySection = document.getElementById("gallery-grid")?.parentElement;
+    if (gallerySection) {
+      const panel = document.createElement("div");
+      panel.className = "deane-panel";
+      panel.innerHTML = `
+        <div class="deane-lyric-box" id="deaneLyricLine">Klik Play untuk mulai memutar cerita.</div>
+        <div class="deane-vault-grid" id="deaneVaultGrid"></div>
+        <div class="deane-toolbar">
+          <span id="deaneVaultMsg" class="deane-vault-msg">Pilih amplop kecil di atas kalau mau baca catatan tersembunyi.</span>
+          <button type="button" class="deane-chip-btn deane-hide-on-capture" id="deaneCaptureBtn">Mode Screenshot: Off</button>
+        </div>
+      `;
+      gallerySection.appendChild(panel);
+
+      const vaultGrid = panel.querySelector("#deaneVaultGrid");
+      const vaultMsg = panel.querySelector("#deaneVaultMsg");
+      const opened = new Set(saved.openedVault || []);
+
+      vaultItems.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "deane-vault-btn";
+        btn.innerHTML = `<strong>${opened.has(item.id) ? "✓ " : "✉ "}${item.label}</strong>`;
+        btn.addEventListener("click", () => {
+          opened.add(item.id);
+          btn.innerHTML = `<strong>✓ ${item.label}</strong>`;
+          vaultMsg.textContent = item.body;
+          saveState({ openedVault: [...opened], lastVault: item.id });
+        });
+        vaultGrid.appendChild(btn);
+      });
+
+      if (saved.lastVault) {
+        const found = vaultItems.find((v) => v.id === saved.lastVault);
+        if (found) vaultMsg.textContent = found.body;
+      }
+
+      const captureBtn = panel.querySelector("#deaneCaptureBtn");
+      captureBtn.addEventListener("click", () => {
+        const on = document.body.classList.toggle("deane-capture-mode");
+        captureBtn.textContent = on ? "Mode Screenshot: On (klik lagi untuk keluar)" : "Mode Screenshot: Off";
+      });
+
+      const lyricEl = panel.querySelector("#deaneLyricLine");
+      setInterval(() => {
+        const cur = !usingSynth && Number.isFinite(spAudio.currentTime) && !spAudio.paused
+          ? spAudio.currentTime
+          : (usingSynth && isPlaying ? simSeconds : 0);
+        let active = lyrics[0];
+        for (const line of lyrics) {
+          if (cur >= line.t) active = line;
+        }
+        if (isPlaying && active && lyricEl.textContent !== active.text) {
+          lyricEl.textContent = active.text;
+        }
+      }, 600);
+    }
+
+    // 8. Easter egg ringan di input nama
+    if (visitorInput) {
+      const hint = document.createElement("div");
+      hint.style.cssText = "font-size:0.8rem;color:#475569;margin:-6px 0 12px;min-height:18px;";
+      visitorInput.insertAdjacentElement("afterend", hint);
+      visitorInput.addEventListener("input", () => {
+        const val = visitorInput.value.trim().toLowerCase();
+        if (!val) hint.textContent = "";
+        else if (val === "deane") hint.textContent = "Pintunya memang buat kamu.";
+        else hint.textContent = `Halo ${visitorInput.value.trim()} — halaman ini disiapkan khusus untuk Deane.`;
+      });
+    }
+
+    // 9. Form Pernyataan / Perjanjian saat klik Mau
+    const agreementModal = document.getElementById("agreement-modal");
+    const agreementClose = document.getElementById("agreement-close");
+    const agreementForm = document.getElementById("agreement-form");
+    const agreementMeta = document.getElementById("agreement-meta");
+    const agreementStatus = document.getElementById("agreement-status");
+    const agreeVibe = document.getElementById("agree-vibe");
+    const agreeCheck = document.getElementById("agree-checkbox");
+    const agreeDownload = document.getElementById("agree-download");
+    const agreeCopy = document.getElementById("agree-copy");
+    const sigCanvas = document.getElementById("sig-canvas");
+    const sigCtx = sigCanvas.getContext("2d");
+    const sigClear = document.getElementById("sig-clear");
+
+    let drawing = false;
+    let hasSignature = false;
+    const agreementNo = saved.agreementNo || `DN-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+    const agreementDate = saved.agreementDate || new Date().toLocaleDateString("id-ID", {
+      day: "numeric", month: "long", year: "numeric"
+    });
+    agreementMeta.textContent = `No: ${agreementNo} • Tanggal: ${agreementDate}`;
+
+    if (saved.agreementVibe) agreeVibe.value = saved.agreementVibe;
+    if (saved.agreementSigned) {
+      agreeCheck.checked = true;
+      agreementStatus.textContent = "Perjanjian ini sudah pernah disahkan di perangkat ini.";
+    }
+
+    sigCtx.lineWidth = 3;
+    sigCtx.lineCap = "round";
+    sigCtx.strokeStyle = "#1e3a5f";
+
+    function getCanvasPoint(e) {
+      const rect = sigCanvas.getBoundingClientRect();
+      const src = e.touches ? e.touches[0] : e;
+      return {
+        x: ((src.clientX - rect.left) / rect.width) * sigCanvas.width,
+        y: ((src.clientY - rect.top) / rect.height) * sigCanvas.height
+      };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      hasSignature = true;
+      const pt = getCanvasPoint(e);
+      sigCtx.beginPath();
+      sigCtx.moveTo(pt.x, pt.y);
+    }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const pt = getCanvasPoint(e);
+      sigCtx.lineTo(pt.x, pt.y);
+      sigCtx.stroke();
+    }
+
+    function endDraw() {
+      drawing = false;
+    }
+
+    sigCanvas.addEventListener("mousedown", startDraw);
+    sigCanvas.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", endDraw);
+    sigCanvas.addEventListener("touchstart", startDraw, { passive: false });
+    sigCanvas.addEventListener("touchmove", moveDraw, { passive: false });
+    window.addEventListener("touchend", endDraw);
+
+    sigClear.addEventListener("click", () => {
+      sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+      hasSignature = false;
+    });
+
+    function openAgreement() {
+      agreementModal.classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeAgreement() {
+      agreementModal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    btnYes.addEventListener("click", () => {
+      tombolWA(letterResponse, "Aku mau 💙");
+      setTimeout(openAgreement, 250);
+    });
+
+    agreementClose.addEventListener("click", closeAgreement);
+    agreementModal.addEventListener("click", (e) => {
+      if (e.target === agreementModal) closeAgreement();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && agreementModal.classList.contains("open")) {
+        closeAgreement();
+      }
+    });
+
+    function buildAgreementText() {
+      const vibe = agreeVibe.value.trim() || "-";
+      return [
+        `SURAT PERNYATAAN & PERJANJIAN (${agreementNo})`,
+        `Tanggal: ${agreementDate}`,
+        `Pihak Pertama: Raka`,
+        `Pihak Kedua: ${userName}`,
+        `Status: Resmi setuju jadi pacar 💙`,
+        `Janji tambahan: ${vibe}`,
+        `Tanda tangan digital: ${hasSignature ? "Terlampir" : "Belum digambar"}`
+      ].join("\n");
+    }
+
+    agreeCopy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildAgreementText());
+        agreementStatus.textContent = "Ringkasan perjanjian berhasil disalin.";
+      } catch {
+        agreementStatus.textContent = "Gagal menyalin otomatis, coba kirim via WhatsApp.";
+      }
+    });
+
+    agreeDownload.addEventListener("click", () => {
+      const exportCanvas = document.createElement("canvas");
+      exportCanvas.width = 900;
+      exportCanvas.height = 620;
+      const g = exportCanvas.getContext("2d");
+
+      g.fillStyle = "#f0f9ff";
+      g.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+      g.fillStyle = "#1e3a5f";
+      g.fillRect(0, 0, exportCanvas.width, 18);
+
+      g.fillStyle = "#0f172a";
+      g.font = "bold 34px Poppins, sans-serif";
+      g.fillText("Surat Pernyataan & Perjanjian", 56, 86);
+
+      g.fillStyle = "#475569";
+      g.font = "20px Poppins, sans-serif";
+      g.fillText(`${agreementNo}  •  ${agreementDate}`, 56, 126);
+
+      const lines = [
+        "Pihak Pertama: Raka   |   Pihak Kedua: " + userName,
+        "1. Resmi setuju saling jadian & menjaga komunikasi.",
+        "2. Wajib jujur kalau lagi capek atau ngambek.",
+        "3. Agenda foto bareng & jalan lagi tetap jalan.",
+        "Janji tambahan: " + (agreeVibe.value.trim() || "-")
+      ];
+      g.fillStyle = "#1e293b";
+      g.font = "22px Poppins, sans-serif";
+      lines.forEach((line, i) => g.fillText(line, 56, 195 + i * 48));
+
+      g.strokeStyle = "#94a3b8";
+      g.strokeRect(56, 445, 420, 120);
+      g.drawImage(sigCanvas, 66, 452, 400, 106);
+      g.fillStyle = "#475569";
+      g.font = "18px Poppins, sans-serif";
+      g.fillText("Tanda tangan " + userName, 505, 555);
+
+      const link = document.createElement("a");
+      link.download = `perjanjian-${userName.toLowerCase()}.png`;
+      link.href = exportCanvas.toDataURL("image/png");
+      link.click();
+      agreementStatus.textContent = "PNG perjanjian berhasil diunduh.";
+    });
+
+    agreementForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!agreeCheck.checked) return;
+      if (!hasSignature) {
+        agreementStatus.textContent = "Gambar tanda tangan dulu ya di kotak di atas.";
+        return;
+      }
+      saveState({
+        agreementNo,
+        agreementDate,
+        agreementVibe: agreeVibe.value.trim(),
+        agreementSigned: true
+      });
+      const url = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(buildAgreementText())}`;
+      agreementStatus.textContent = "Perjanjian tersimpan & siap dikirim ke WhatsApp...";
+      window.open(url, "_blank", "noopener");
+    });
   })();
   </script>
 </body>
