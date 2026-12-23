@@ -1209,25 +1209,34 @@
     }
 
     async function playTrack() {
-      const hasFile = Boolean(AUDIO_CONFIG.src.trim());
-      if (hasFile) {
-        if (spAudio.src !== AUDIO_CONFIG.src) {
-          spAudio.src = AUDIO_CONFIG.src;
-        }
-        spAudio.volume = Number(spVol.value);
-        try {
-          stopSynthFallback();
-          await spAudio.play();
-          spModeNote.textContent = "Mode: Audio MP3 aktif";
-          syncPlayerUI(true);
-          return;
-        } catch {
-          spModeNote.textContent = "Mode: Fallback piano lembut (MP3 gagal dimuat)";
-        }
-      }
-      startSynthFallback();
-      syncPlayerUI(true);
-    }
+  const rawSrc = (AUDIO_CONFIG?.src || "").trim();
+  if (!rawSrc) {
+    spModeNote.textContent = "Mode: Fallback piano lembut (src kosong)";
+    startSynthFallback();
+    return;
+  }
+
+  const targetUrl = new URL(rawSrc, window.location.href).href;
+  if (spAudio.src !== targetUrl) {
+    spAudio.src = targetUrl;
+    spAudio.load();
+  }
+
+  spAudio.volume = Number(spVol.value);
+
+  try {
+    stopSynthFallback();
+    await spAudio.play();
+    spModeNote.textContent = "Mode: Audio MP3 aktif";
+    syncPlayerUI(true);
+    return;
+  } catch (err) {
+    console.error("MP3 play error:", err, "mediaError:", spAudio.error);
+    spModeNote.textContent = "Mode: Fallback piano lembut (MP3 gagal dimuat)";
+    startSynthFallback();
+    syncPlayerUI(false);
+  }
+}
 
     function pauseTrack() {
       stopSynthFallback();
@@ -1627,25 +1636,37 @@
     // Format internasional WhatsApp (tanpa + atau spasi)
     const NOMOR_WA = "6285722654153";
 
-    // 1. Pause lalu play tidak mengulang lagu; nada pertama piano tidak terlewat
-    playTrack = async function () {
-      const src = AUDIO_CONFIG.src.trim();
-      if (src) {
-        if (spAudio.getAttribute("src") !== src) spAudio.src = src;
-        spAudio.volume = Number(spVol.value);
-        try {
-          stopSynthFallback();
-          await spAudio.play();
-          spModeNote.textContent = "Mode: Audio MP3 aktif";
-          syncPlayerUI(true);
-          return;
-        } catch {
-          spModeNote.textContent = "MP3 gagal dimuat, memakai piano bawaan";
-        }
-      }
-      syncPlayerUI(true);
-      startSynthFallback();
-    };
+   // 1. Pause lalu play tidak mengulang lagu; nada pertama piano tidak terlewat
+playTrack = async function () {
+  const src = (AUDIO_CONFIG?.src || "").trim();
+  if (!src) {
+    spModeNote.textContent = "Mode: Fallback piano lembut (src kosong)";
+    syncPlayerUI(true);
+    startSynthFallback();
+    return;
+  }
+
+  const targetUrl = new URL(src, window.location.href).href;
+  if (spAudio.src !== targetUrl) {
+    spAudio.src = targetUrl;
+    spAudio.load();
+  }
+
+  spAudio.volume = Number(spVol.value);
+
+  try {
+    stopSynthFallback();
+    await spAudio.play();
+    spModeNote.textContent = "Mode: Audio MP3 aktif";
+    syncPlayerUI(true);
+    return;
+  } catch (err) {
+    console.error("MP3 play error:", err, "mediaError:", spAudio.error);
+    spModeNote.textContent = "MP3 gagal dimuat, memakai piano bawaan";
+    syncPlayerUI(true);
+    startSynthFallback();
+  }
+};
 
     // 2. "Ganti nama" menghentikan musik dan menyembunyikan player
     const bukaAsli = openWelcomeScreen;
