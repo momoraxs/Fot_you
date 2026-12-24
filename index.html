@@ -460,48 +460,58 @@
       border: 1px solid #fca5a5;
     }
 
-    /* Polaroid Gallery */
+    /* Polaroid Stacking Card Gallery */
+    .gallery-stack-wrap {
+      max-width: 400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
     .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 28px;
-      padding: 10px;
+      position: relative;
+      width: 100%;
+      height: 365px;
+      touch-action: pan-y;
     }
 
     .polaroid {
+      position: absolute;
+      inset: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: 340px;
       background: #ffffff;
       padding: 14px 14px 22px;
-      border-radius: 8px;
-      box-shadow: 0 10px 25px rgba(30, 58, 95, 0.15);
-      cursor: pointer;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      border-radius: 14px;
+      box-shadow: 0 16px 36px rgba(30, 58, 95, 0.2);
+      cursor: grab;
       text-align: center;
-      perspective: 1000px;
+      transform-origin: center 85%;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, box-shadow 0.3s ease;
+      user-select: none;
     }
 
-    .polaroid:nth-child(odd) {
-      transform: rotate(-2.2deg);
+    .polaroid.is-dragging {
+      transition: none !important;
+      cursor: grabbing;
     }
 
-    .polaroid:nth-child(even) {
-      transform: rotate(2.2deg);
-    }
-
-    .polaroid:hover,
     .polaroid:focus-visible {
-      transform: rotate(0deg) translateY(-8px) scale(1.04);
-      box-shadow: 0 20px 40px rgba(30, 58, 95, 0.24);
-      z-index: 5;
       outline: 2px solid var(--blue-primary);
     }
 
     .polaroid img {
       width: 100%;
-      height: 210px;
+      height: 235px;
       object-fit: cover;
-      border-radius: 4px;
+      border-radius: 8px;
       display: block;
       background: #dbeafe;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
     }
 
     .polaroid .caption {
@@ -509,15 +519,22 @@
       font-size: 1.35rem;
       color: var(--blue-deep);
       margin-top: 12px;
+      line-height: 1.25;
+      transition: opacity 0.25s ease;
     }
 
     .polaroid .date {
       font-size: 0.78rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 4px;
+      transition: opacity 0.25s ease;
     }
 
-    /* Polaroid Flip Back */
+    .polaroid.is-leaving {
+      transform: translateX(135%) rotate(16deg) !important;
+      opacity: 0 !important;
+    }
+
     .polaroid.is-flipped img,
     .polaroid.is-flipped .caption,
     .polaroid.is-flipped .date {
@@ -530,13 +547,13 @@
       inset: 0;
       background: linear-gradient(160deg, #f8fafc, #e2e8f0);
       color: #0f172a;
-      border-radius: 8px;
-      padding: 18px;
+      border-radius: 14px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s ease;
@@ -546,6 +563,32 @@
     .polaroid.is-flipped .deane-flip-back {
       opacity: 1;
       pointer-events: auto;
+    }
+
+    .stack-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stack-counter {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--blue-deep);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #bfdbfe;
+      padding: 5px 14px;
+      border-radius: 999px;
+      min-width: 68px;
+      text-align: center;
+    }
+
+    .stack-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
     }
 
     /* Extras Panel */
@@ -655,7 +698,7 @@
       display: none !important;
     }
 
-    /* Lightbox Modal */
+    /* Lightbox Modal + Shared Element */
     #lightbox {
       position: fixed;
       inset: 0;
@@ -666,7 +709,7 @@
       padding: 20px;
       z-index: 2000;
       opacity: 0;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.32s ease;
     }
 
     #lightbox.open {
@@ -683,6 +726,15 @@
       text-align: center;
       position: relative;
       animation: cardPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+
+    .lightbox-card.shared-animating {
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+    }
+
+    .lightbox-card.no-pop {
+      animation: none !important;
     }
 
     .lightbox-card img {
@@ -1261,10 +1313,16 @@
       </div>
     </section>
 
-    <!-- Galeri Foto Polaroid -->
+    <!-- Galeri Foto Polaroid (Stacking Cards) -->
     <section class="reveal">
       <h2 class="section-title">Galeri Kenangan</h2>
-      <div class="gallery-grid" id="gallery-grid"></div>
+      <div class="gallery-stack-wrap">
+        <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
+        <div class="stack-controls">
+          <span class="stack-counter" id="stack-counter">1 / 4</span>
+        </div>
+        <p class="stack-hint">Geser kartu untuk ganti foto • Klik untuk buka penuh</p>
+      </div>
     </section>
 
     <!-- Ruang Pesan -->
@@ -1773,7 +1831,7 @@
       launchConfetti(140);
     });
 
-    // Galeri & Lightbox
+    // Galeri Stacking Cards & Shared Element Lightbox
     const galleryGrid = document.getElementById("gallery-grid");
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
@@ -1781,22 +1839,88 @@
     const lightboxDate = document.getElementById("lightbox-date");
     const lightboxClose = document.getElementById("lightbox-close");
     let lastFocusedCard = null;
+    let activeCardIndex = 0;
+    let sharedSourceRect = null;
+    let isClosingLightbox = false;
 
     function openLightbox(item, triggerEl) {
       lastFocusedCard = triggerEl;
+      const sourceEl = triggerEl?.querySelector("img") || triggerEl;
+      sharedSourceRect = sourceEl ? sourceEl.getBoundingClientRect() : null;
+
       lightboxImg.src = item.img;
       lightboxImg.alt = item.caption;
       lightboxCaption.textContent = item.caption;
       lightboxDate.textContent = item.date;
+
+      const card = lightbox.querySelector(".lightbox-card");
+      card.classList.add("no-pop");
+      card.classList.remove("shared-animating");
+      card.style.transform = "";
+      card.style.opacity = "";
+      lightbox.style.opacity = "";
+
       lightbox.classList.add("open");
       document.body.classList.add("modal-open");
+
+      if (sharedSourceRect && sharedSourceRect.width > 0 && card) {
+        const targetRect = card.getBoundingClientRect();
+        const dx = (sharedSourceRect.left + sharedSourceRect.width / 2) - (targetRect.left + targetRect.width / 2);
+        const dy = (sharedSourceRect.top + sharedSourceRect.height / 2) - (targetRect.top + targetRect.height / 2);
+        const sx = sharedSourceRect.width / targetRect.width;
+        const sy = sharedSourceRect.height / targetRect.height;
+
+        card.style.opacity = "0.72";
+        card.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            card.classList.add("shared-animating");
+            card.style.opacity = "1";
+            card.style.transform = "translate3d(0, 0, 0) scale(1, 1)";
+          });
+        });
+      } else {
+        card.classList.remove("no-pop");
+      }
+
       lightboxClose.focus();
     }
 
     function closeLightbox() {
-      lightbox.classList.remove("open");
-      document.body.classList.remove("modal-open");
-      if (lastFocusedCard) lastFocusedCard.focus();
+      if (isClosingLightbox) return;
+      const card = lightbox.querySelector(".lightbox-card");
+      const sourceEl = lastFocusedCard?.querySelector("img") || lastFocusedCard;
+      const latestRect = sourceEl ? sourceEl.getBoundingClientRect() : sharedSourceRect;
+
+      const finishClose = () => {
+        isClosingLightbox = false;
+        card.classList.remove("shared-animating", "no-pop");
+        card.style.transform = "";
+        card.style.opacity = "";
+        lightbox.style.opacity = "";
+        lightbox.classList.remove("open");
+        document.body.classList.remove("modal-open");
+        if (lastFocusedCard) lastFocusedCard.focus();
+      };
+
+      if (latestRect && latestRect.width > 0 && card) {
+        isClosingLightbox = true;
+        const targetRect = card.getBoundingClientRect();
+        const dx = (latestRect.left + latestRect.width / 2) - (targetRect.left + targetRect.width / 2);
+        const dy = (latestRect.top + latestRect.height / 2) - (targetRect.top + targetRect.height / 2);
+        const sx = latestRect.width / targetRect.width;
+        const sy = latestRect.height / targetRect.height;
+
+        card.classList.add("no-pop", "shared-animating");
+        card.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+        card.style.opacity = "0";
+        lightbox.style.opacity = "0";
+
+        setTimeout(finishClose, 380);
+      } else {
+        finishClose();
+      }
     }
 
     const polaroidBacks = [
@@ -1806,6 +1930,62 @@
       { date: "Momen #4", note: "Sampai ketemu di cerita berikutnya." }
     ];
 
+    function updateStackTransforms() {
+      const cards = [...galleryGrid.querySelectorAll(".polaroid")];
+      const total = cards.length;
+      const counter = document.getElementById("stack-counter");
+
+      cards.forEach((card, i) => {
+        const offset = (i - activeCardIndex + total) % total;
+        card.style.zIndex = String(total - offset);
+
+        if (offset === 0) {
+          card.style.transform = "translate3d(0, 0, 0) scale(1) rotate(0deg)";
+          card.style.opacity = "1";
+          card.style.pointerEvents = "auto";
+        } else if (offset === 1) {
+          card.style.transform = "translate3d(12px, 10px, 0) scale(0.96) rotate(3deg)";
+          card.style.opacity = "0.92";
+          card.style.pointerEvents = "none";
+        } else if (offset === 2) {
+          card.style.transform = "translate3d(-12px, 20px, 0) scale(0.92) rotate(-3deg)";
+          card.style.opacity = "0.82";
+          card.style.pointerEvents = "none";
+        } else {
+          card.style.transform = "translate3d(0, 28px, 0) scale(0.88) rotate(0deg)";
+          card.style.opacity = "0";
+          card.style.pointerEvents = "none";
+        }
+      });
+
+      if (counter) counter.textContent = `${activeCardIndex + 1} / ${total}`;
+    }
+
+    function nextCard(animateLeave = true) {
+      const total = galleryData.length;
+      const currentEl = galleryGrid.querySelectorAll(".polaroid")[activeCardIndex];
+      activeCardIndex = (activeCardIndex + 1) % total;
+
+      if (animateLeave && currentEl) {
+        currentEl.classList.remove("is-flipped");
+        currentEl.classList.add("is-leaving");
+        setTimeout(() => {
+          currentEl.classList.remove("is-leaving");
+          updateStackTransforms();
+        }, 240);
+      } else {
+        updateStackTransforms();
+      }
+    }
+
+    function prevCard() {
+      const total = galleryData.length;
+      const currentEl = galleryGrid.querySelectorAll(".polaroid")[activeCardIndex];
+      if (currentEl) currentEl.classList.remove("is-flipped");
+      activeCardIndex = (activeCardIndex - 1 + total) % total;
+      updateStackTransforms();
+    }
+
     function renderGallery() {
       galleryGrid.innerHTML = "";
       galleryData.forEach((item, idx) => {
@@ -1813,7 +1993,7 @@
         card.className = "polaroid";
         card.tabIndex = 0;
         card.setAttribute("role", "button");
-        card.setAttribute("aria-label", `Balik atau lihat foto: ${item.caption}`);
+        card.setAttribute("aria-label", `Kartu ${idx + 1}: ${item.caption}`);
 
         const img = document.createElement("img");
         img.src = item.img;
@@ -1832,26 +2012,75 @@
         const meta = polaroidBacks[idx % polaroidBacks.length];
         const back = document.createElement("div");
         back.className = "deane-flip-back";
-        back.innerHTML = `<strong>${meta.date}</strong><span>${meta.note}</span><small style="opacity:.65">Klik lagi untuk balik</small>`;
+        back.innerHTML = `<strong>${meta.date}</strong><span>${meta.note}</span><small style="opacity:.65">Geser untuk foto lain</small>`;
 
         card.append(img, caption, date, back);
-        card.addEventListener("click", () => {
-          if (!card.classList.contains("is-flipped")) {
-            card.classList.add("is-flipped");
-          } else {
-            card.classList.remove("is-flipped");
-            openLightbox({ ...item, img: img.src }, card);
-          }
+
+        // Pointer drag (support HP touch & mouse desktop)
+        let startX = 0;
+        let currentDX = 0;
+        let isDragging = false;
+        let didSwipe = false;
+
+        card.addEventListener("pointerdown", (e) => {
+          if (idx !== activeCardIndex) return;
+          isDragging = true;
+          didSwipe = false;
+          startX = e.clientX;
+          currentDX = 0;
+          card.classList.add("is-dragging");
+          card.setPointerCapture(e.pointerId);
         });
+
+        card.addEventListener("pointermove", (e) => {
+          if (!isDragging || idx !== activeCardIndex) return;
+          currentDX = e.clientX - startX;
+          if (Math.abs(currentDX) > 8) didSwipe = true;
+          const rot = Math.max(-18, Math.min(18, currentDX * 0.06));
+          card.style.transform = `translate3d(${currentDX}px, 0, 0) rotate(${rot}deg)`;
+        });
+
+        function finishDrag(e) {
+          if (!isDragging) return;
+          isDragging = false;
+          card.classList.remove("is-dragging");
+          if (card.hasPointerCapture(e.pointerId)) {
+            card.releasePointerCapture(e.pointerId);
+          }
+
+          if (currentDX < -55) {
+            card.classList.remove("is-flipped");
+            nextCard(true);
+          } else if (currentDX > 55) {
+            card.classList.remove("is-flipped");
+            prevCard();
+          } else {
+            updateStackTransforms();
+          }
+        }
+
+        card.addEventListener("pointerup", finishDrag);
+        card.addEventListener("pointercancel", finishDrag);
+
+        card.addEventListener("click", () => {
+          if (idx !== activeCardIndex || didSwipe) return;
+          openLightbox({ ...item, img: img.src }, card);
+        });
+
         card.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
+          if (idx !== activeCardIndex) return;
+          if (e.key === "ArrowRight") nextCard(true);
+          else if (e.key === "ArrowLeft") prevCard();
+          else if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            card.classList.toggle("is-flipped");
+            openLightbox({ ...item, img: img.src }, card);
           }
         });
 
         galleryGrid.appendChild(card);
       });
+
+      updateStackTransforms();
     }
 
     lightboxClose.addEventListener("click", closeLightbox);
@@ -2176,10 +2405,10 @@
     const vaultItems = [
       { id: "tired", label: "Buka pas lagi capek", body: "Nggak harus produktif terus hari ini. Istirahat sebentar juga bagian dari jalan." },
       { id: "miss", label: "Buka pas kangen", body: "Kalau lagi keingat sesuatu, putar lagi bagian awal lagunya dan tarik napas pelan." },
-      { id: "smile", label: "Buka pas butuh senyum", body: "Klik salah satu foto Polaroid di atas—ada catatan kecil di baliknya." }
+      { id: "smile", label: "Buka pas butuh senyum", body: "Geser kartu Polaroid untuk ganti foto, atau klik untuk melihat tampilan penuh." }
     ];
 
-    const gallerySection = document.getElementById("gallery-grid")?.parentElement;
+    const gallerySection = document.getElementById("gallery-grid")?.closest("section");
     if (gallerySection) {
       const panel = document.createElement("div");
       panel.className = "deane-panel";
@@ -2266,10 +2495,8 @@
 
     let drawing = false;
     let hasSignature = false;
-    const agreementNo = saved.agreementNo || `DN-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
-    const agreementDate = saved.agreementDate || new Date().toLocaleDateString("id-ID", {
-      day: "numeric", month: "long", year: "numeric"
-    });
+    const agreementNo = saved.agreementNo || `DN-2026-${String(Math.floor(1000 + Math.random() * 9000))}`;
+    const agreementDate = "26 Desember 2026";
     agreementMeta.textContent = `No: ${agreementNo} • Tanggal: ${agreementDate}`;
 
     if (saved.agreementVibe) agreeVibe.value = saved.agreementVibe;
@@ -2358,7 +2585,7 @@
         `Pihak Kedua: ${userName}`,
         `Status: Resmi setuju jadi pacar 💙`,
         `Janji tambahan: ${vibe}`,
-        `Tanda tangan digital: ${hasSignature ? "Terlampir" : "Belum digambar"}`
+        `Tanda tangan digital: ${hasSignature ? "Sudah (PNG dikirim terpisah)" : "Belum digambar"}`
       ].join("\n");
     }
 
@@ -2399,7 +2626,7 @@
       ];
       g.fillStyle = "#1e293b";
       g.font = "22px Poppins, sans-serif";
-      lines.forEach((line, i) => g.fillText(line, 56, 195 + i * 48));
+      lines.forEach((line, i) => g.fillText(line, 56, 195 + i * 48, 790));
 
       g.strokeStyle = "#94a3b8";
       g.strokeRect(56, 445, 420, 120);
@@ -2434,5 +2661,113 @@
     });
   })();
   </script>
+<!-- Tempel SELURUH isi file ini tepat di atas </body> -->
+<style>
+  #jar-wrap{text-align:center}
+  #jar{font-size:6rem;background:none;border:0;cursor:pointer;animation:bob 3s ease-in-out infinite}
+  #jar-note{max-width:420px;margin:12px auto 0;background:#fff;padding:18px;border-radius:6px;box-shadow:var(--shadow);font-family:'Dancing Script',cursive;font-size:1.5rem;transform:rotate(-1.5deg)}
+  #jar-note.pop{animation:responsePop .45s}
+  @keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
+  #display-name span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+  .letter-collapse.open .letter-content>p:not(#_),.letter-collapse.open .letter-actions{animation:rise .8s ease both}
+  .letter-collapse.open p:nth-of-type(2){animation-delay:.5s}
+  .letter-collapse.open p:nth-of-type(3){animation-delay:1.1s}
+  .letter-collapse.open p:nth-of-type(4){animation-delay:1.7s}
+  .letter-collapse.open .letter-actions{animation-delay:2.1s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+  .spark{position:fixed;pointer-events:none;z-index:9998;animation:spark .9s ease-out forwards}
+  @keyframes spark{to{transform:translate(var(--x),var(--y)) scale(1.6);opacity:0}}
+</style>
+<script>
+(() => {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const el = (id) => document.getElementById(id);
+
+  // Percikan hati saat layar disentuh
+  function burst(x, y, n = 6) {
+    if (calm) return;
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement("span");
+      s.className = "spark";
+      s.textContent = ["💙","🩵","✨"][i % 3];
+      s.style.left = x + "px"; s.style.top = y + "px";
+      s.style.setProperty("--x", (Math.random() - .5) * 140 + "px");
+      s.style.setProperty("--y", -30 - Math.random() * 100 + "px");
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 900);
+    }
+  }
+  document.addEventListener("pointerdown", (e) => {
+    if (!e.target.closest("input,textarea,canvas,.polaroid")) burst(e.clientX, e.clientY);
+  });
+
+  // Perbaikan: tombol Mode Screenshot tidak ikut hilang
+  el("deaneCaptureBtn")?.classList.remove("deane-hide-on-capture");
+
+  // Perbaikan: tombol Enggak tidak kabur keluar kartu
+  new MutationObserver(() => {
+    const m = btnNo.style.transform.match(/translate\((-?[\d.]+)px, (-?[\d.]+)px\)/);
+    if (!m) return;
+    const min = -btnNo.offsetLeft;
+    const max = btnNo.parentElement.clientWidth - btnNo.offsetWidth - btnNo.offsetLeft;
+    const x = Math.max(min, Math.min(max, +m[1]));
+    if (Math.abs(x - m[1]) > 1) btnNo.style.transform = `translate(${x}px, ${m[2]}px)`;
+  }).observe(btnNo, { attributes: true, attributeFilter: ["style"] });
+
+  // Tombol galeri dan balik kartu
+  const bar = document.querySelector(".stack-controls");
+  const tombol = (label, fn) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn-secondary";
+    b.textContent = label; b.onclick = fn;
+    bar.appendChild(b);
+  };
+  const aktif = () => galleryGrid.querySelectorAll(".polaroid")[activeCardIndex];
+  tombol("‹ Sebelumnya", prevCard);
+  tombol("Balik kartu", () => aktif().classList.toggle("is-flipped"));
+  tombol("Berikutnya ›", () => nextCard(true));
+  galleryGrid.addEventListener("click", (e) => {
+    const c = e.target.closest(".polaroid.is-flipped");
+    if (c) { e.stopPropagation(); c.classList.remove("is-flipped"); }
+  }, true);
+
+  // Toples kata manis (ganti dengan kata-katamu sendiri)
+  const notes = [
+    "Ngobrol sama kamu itu bagian favorit hariku.",
+    "Ban boleh lesot, sepedahannya tetap mau diulang.",
+    "Canggungnya kita dulu lucu juga kalau diingat.",
+    "Jangan lupa makan dan minum, ya.",
+    "Masih banyak tempat yang mau aku datangi bareng kamu."
+  ];
+  const sec = document.createElement("section");
+  sec.id = "jar-wrap";
+  sec.innerHTML = '<h2 class="section-title">Toples Kata Manis</h2><button type="button" id="jar" aria-label="Ambil satu catatan">🫙</button><p id="jar-note" aria-live="polite">Ketuk toplesnya, ambil satu catatan.</p>';
+  el("message-form").closest("section").before(sec);
+  let n = 0;
+  el("jar").onclick = () => {
+    const p = el("jar-note");
+    p.textContent = notes[n++ % notes.length];
+    p.classList.remove("pop"); void p.offsetWidth; p.classList.add("pop");
+  };
+
+  // Nama yang bergelombang
+  const nama = el("display-name");
+  nama.replaceChildren(...[...nama.textContent].map((c, i) => {
+    const s = document.createElement("span");
+    s.textContent = c; s.style.animationDelay = i * .12 + "s";
+    return s;
+  }));
+
+  // Perayaan saat dijawab "Mau"
+  btnYes.addEventListener("click", () => {
+    btnNo.style.display = "none";
+    for (let i = 0; i < 6; i++)
+      setTimeout(() => burst(Math.random() * innerWidth, innerHeight * (.3 + Math.random() * .5), 10), i * 220);
+  });
+
+  // Di HP, pemutar musik mulai dalam bentuk kecil
+  if (innerWidth < 600) spotifyPlayer.classList.add("minimized");
+})();
+</script>
 </body>
 </html>
